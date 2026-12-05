@@ -1,0 +1,15 @@
+{
+  "name": "Abdullah Adnan",
+  "initials": "A",
+  "title": "ML Engineer | Researcher | Data Scientist | Python Developer ",
+  "tagline": "Love to see the world with the lens of Arts, Science and Technology.And with math my favorite tool to understand the world.",
+  "photo": "images/bio pic.jpeg",
+  "email": "adnanabdulla54321@gmail.com",
+  "location": "",
+  "socials": [
+    {"name": "GitHub", "icon": "github", "url": "https://github.com/AbdullahAdnan05"},
+    {"name": "LinkedIn", "icon": "linkedin", "url": "https://www.linkedin.com/in/abdullah-adnan-0aa75a346/"},
+    {"name": "Google Scholar", "icon": "scholar", "url": "dsf"}
+    
+  ]
+}

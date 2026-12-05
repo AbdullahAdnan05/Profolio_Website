@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% load static %}
+{% block body_class %}about-page{% endblock %}
+{% block title %}About — {{ profile.name }}{% endblock %}
+{% block content %}
+{% include "components/page_header.html" with eyebrow="About me" heading="Hi, I'm "|add:profile.name subheading=profile.title %}
+
+<section class="section">
+  <div class="container about-grid">
+    <div class="about-photo reveal">
+      <img src="{% static profile.photo|default:'images/profile-placeholder.svg' %}" alt="Portrait of {{ profile.name }}">
+      {% include "components/social_links.html" %}
+    </div>
+    <div class="about-text box">
+      <h2>About the Author</h2>
+      <div class="prose">{% for p in about.bio %}<p>{{ p }}</p>{% endfor %}</div>
+      {% if about.interests %}
+      <h3 class="mini-head">Interests</h3>
+      <div class="tags">{% for i in about.interests %}<span class="tag">{{ i }}</span>{% endfor %}</div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container grid grid-2 align-start">
+    <div class="box">
+      <div class="section-head"><h2>Formal Education</h2></div>
+      <ol class="timeline">
+        {% for e in about.education %}
+        <li class="timeline-item card reveal">
+          <span class="timeline-date">{{ e.duration }}</span>
+          <h3>{{ e.degree }}</h3>
+          <p class="meta">{{ e.institution }}</p>
+          <!-- Add when you will have any thing to show off -->
+          <!-- {% if e.description %}<p>{{ e.description }}</p>{% endif %}
+          {% if e.achievements %}<ul class="check-list">{% for a in e.achievements %}<li>{{ a }}</li>{% endfor %}</ul>{% endif %} -->
+        </li>
+        {% empty %}<li class="muted">Education details coming soon.</li>
+        {% endfor %}
+      </ol>
+    </div>
+    <div class="box">
+      <div class="section-head"><h2>Work Experience</h2></div>
+      <ol class="timeline">
+        {% for w in about.experience %}
+        <li class="timeline-item card reveal">
+          <span class="timeline-date">{{ w.duration }}</span>
+          <h3>{{ w.role }}</h3>
+          <!-- <p class="meta">{{ w.organization }}{% if w.location %} · {{ w.location }}{% endif %}</p>
+          {% if w.description %}<p>{{ w.description }}</p>{% endif %} -->
+          <!-- I change the above a little -->
+          <p class="meta" style="font-size: 15px;">
+              {{ w.organization }}{% if w.location %} · {{ w.location }}{% endif %}
+            </p>
+
+            {% if w.description %}
+              <p style="font-size: 13px;">{{ w.description }}</p>
+            {% endif %}
+
+          <!-- Add when you will have any thing to show off -->
+          <!-- {% if w.achievements %}<ul class="check-list">{% for a in w.achievements %}<li>{{ a }}</li>{% endfor %}</ul>{% endif %} -->
+        </li>
+        {% empty %}<li class="muted">Work experience coming soon.</li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+</section>
+
+{% if about.skills %}
+<section class="section">
+  <div class="container">
+    <div class="section-head"><h2>Skills &amp; Technologies</h2></div>
+    <div class="grid grid-3">
+      {% for group in about.skills %}
+      <div class="card skill-card reveal">
+        <h3>{{ group.category }}</h3>
+        <div class="tags">{% for s in group.items %}<span class="tag">{{ s }}</span>{% endfor %}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- NO need to add it for know  -->
+<!-- {% if about.workspace %}
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head"><h2>My Workspace</h2></div>
+    <div class="grid grid-2">
+      {% for w in about.workspace %}
+      <div class="card"><h3>{{ w.title }}</h3><p>{{ w.text }}</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %} -->
+{% endblock %}

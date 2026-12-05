@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Research Work — {{ profile.name }}{% endblock %}
+{% block content %}
+{% include "components/page_header.html" with eyebrow="Research" heading="Research Work" subheading="Publications, experiments and ongoing research." %}
+<section class="section">
+  <div class="container">
+    {% if items %}
+    <div class="grid grid-2">
+      {% for item in items %}{% include "components/research_card.html" %}{% endfor %}
+    </div>
+    {% else %}
+      {% include "components/empty_state.html" with title="Research coming soon" text="Research work will be published here shortly." %}
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

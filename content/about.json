@@ -1,0 +1,36 @@
+{
+  "bio": [
+    "I am student of computer science in semester 7. I have a strong interest in software development, and I am passionate about how the math equations solve our most of computer science complex problems.",
+    "Studying Computer Science gives me the advantage of exploring multiple fields, including mobile development, web development, desktop applications, AI/ML, and assembly language. Instead of just completing courses for a grade, I focus on understanding why each technology matters in the real world. At the end of every course, I build a practical project—and I have even sold several of these solutions in the local market. Today, my main focus is AI and Computer Vision using Python, alongside building full-stack applications with Django, Django REST Framework (DRF) for mobile APIs, and Flutter for cross-platform frontends."
+    
+  ],
+  "interests": ["Theoretical Computer Science", "Artificial Intelligence", "Computer Vision", "Applied Mathematics", "Computer Architecture & Assembly Programming", "Embedded Systems"],
+  "education": [
+    {
+      "degree": "BS Computer Science",
+      "institution": "Khawaja Fareed University of Engineering and Information Technology",
+      "duration": "2023 – 2027(currently enrolled)",
+      "description": "Optional details about your studies, thesis or focus area.",
+      "achievements": ["Achievement or award (optional)"]
+    }
+  ],
+  "experience": [
+    {
+      "role": "Software Engineer",
+      "organization": "Sharplite Solutions",
+      "location": "",
+      "duration": "2025 – Present",
+      "description": "I work as a software engineer at Sharplite Solutions on project basis.",
+      "achievements": ["Key achievement (optional)"]
+    }
+  ],
+  "skills": [
+    {"category": "Languages", "items": ["C++", "C#", "Python", "JavaScript"]},
+    {"category": "Frameworks & Libraries", "items": ["DRF", "Flutter", "Django", "Blazor", "OpenCV", "dash", "NumPy", "Pandas", "Matplotlib", "Seaborn"]},
+    {"category": "Databases", "items": ["MySQL", "PostgreSQL"]},
+    {"category": "Tools", "items": ["Git", "Docker"]}
+  ],
+  "workspace": [
+    {"title": "Setup (placeholder)", "text": "Describe your hardware, editor and daily tools — or delete the \"workspace\" list to hide this section."}
+  ]
+}

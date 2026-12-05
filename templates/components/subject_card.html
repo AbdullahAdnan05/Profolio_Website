@@ -1,0 +1,8 @@
+<a href="{% url 'learning_subject' subject.slug %}" class="card subject-card">
+  <h3>{{ subject.title }}</h3>
+  <p>{{ subject.description }}</p>
+  <div class="subject-foot">
+    <span class="muted">{{ subject.articles|length }} article{{ subject.articles|length|pluralize }}</span>
+    <span class="link-arrow">Explore Subject {% include "components/icon.html" with name="arrow" %}</span>
+  </div>
+</a>

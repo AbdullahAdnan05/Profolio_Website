@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ item.title }} — Research{% endblock %}
+{% block description %}{{ item.abstract|truncatewords:30 }}{% endblock %}
+{% block content %}
+<section class="detail-hero">
+  <div class="container narrow">
+    <a href="{% url 'research' %}" class="back-link">{% include "components/icon.html" with name="back" %} All research</a>
+    <div class="tags">{% if item.category %}<span class="tag">{{ item.category }}</span>{% endif %}{% if item.year %}<span class="tag tag-soft">{{ item.year }}</span>{% endif %}</div>
+    <h1>{{ item.title }}</h1>
+    {% if item.authors %}<p class="meta">{{ item.authors|join:", " }}</p>{% endif %}
+    {% if item.publication %}<p class="lead">{{ item.publication }}</p>{% endif %}
+    {% if item.links %}<div class="card-actions">{% for l in item.links %}<a href="{{ l.url }}" target="_blank" rel="noopener" class="btn {% if forloop.first %}btn-primary{% else %}btn-outline{% endif %}">{% include "components/icon.html" with name="external" %} {{ l.label }}</a>{% endfor %}</div>{% endif %}
+  </div>
+</section>
+<div class="container narrow">
+  {% if item.image or item.thumbnail %}<img class="feature-img" src="{% static item.image|default:item.thumbnail %}" alt="{{ item.title }}">{% endif %}
+  <div class="prose detail-body">
+    {% if item.abstract %}<h2>Abstract</h2><p>{{ item.abstract }}</p>{% endif %}
+    {% for sec in item.sections %}<h2>{{ sec.heading }}</h2>{% for p in sec.paragraphs %}<p>{{ p }}</p>{% endfor %}{% endfor %}
+    {% if item.citation %}<h2>Citation</h2><pre><code>{{ item.citation }}</code></pre>{% endif %}
+  </div>
+</div>
+{% endblock %}

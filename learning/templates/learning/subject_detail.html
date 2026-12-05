@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ subject.title }} — Learning Stuff{% endblock %}
+{% block description %}{{ subject.description }}{% endblock %}
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <a href="{% url 'learning' %}" class="back-link">{% include "components/icon.html" with name="back" %} All subjects</a>
+    <h1>{{ subject.title }}</h1>
+    <p>{{ subject.description }}</p>
+    <p class="meta">{{ subject.articles|length }} article{{ subject.articles|length|pluralize }}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container narrow">
+    {% if subject.articles %}
+    <div class="chapter-list">
+      {% for article in subject.articles %}{% include "components/article_card.html" with number=forloop.counter %}{% endfor %}
+    </div>
+    {% else %}
+      {% include "components/empty_state.html" with title="No articles yet" text="Articles for this subject are on the way." %}
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

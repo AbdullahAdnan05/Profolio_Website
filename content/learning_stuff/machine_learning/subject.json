@@ -1,0 +1,7 @@
+{
+  "title": "Machine Learning",
+  "icon": "🤖",
+  "color": "#fe6019",
+  "order": 1,
+  "description": "Foundations of ML: learning paradigms, regression, classification and model evaluation."
+}

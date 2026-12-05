@@ -1,0 +1,16 @@
+{% load static %}
+<article class="card project-card">
+  <a href="{% url 'projects_detail' project.slug %}" class="card-media" tabindex="-1" aria-hidden="true">
+    <img src="{% static project.thumbnail|default:'images/project-placeholder.svg' %}" alt="" loading="lazy">
+  </a>
+  <div class="card-body">
+    <div class="tags">{% for t in project.technologies|slice:":4" %}<span class="tag">{{ t }}</span>{% endfor %}</div>
+    <h3><a href="{% url 'projects_detail' project.slug %}">{{ project.title }}</a></h3>
+    <p>{{ project.summary }}</p>
+    <div class="card-actions">
+      <a href="{% url 'projects_detail' project.slug %}" class="btn btn-sm btn-primary">View Details</a>
+      {% if project.github %}<a href="{{ project.github }}" target="_blank" rel="noopener" class="btn btn-sm btn-ghost">{% include "components/icon.html" with name="github" %} Code</a>{% endif %}
+      {% if project.demo %}<a href="{{ project.demo }}" target="_blank" rel="noopener" class="btn btn-sm btn-ghost">{% include "components/icon.html" with name="external" %} Demo</a>{% endif %}
+    </div>
+  </div>
+</article>

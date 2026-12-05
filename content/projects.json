@@ -1,0 +1,134 @@
+[
+  {
+    "slug": "Global-Market-Crypto",
+    "title": "Global Market Crypto",
+    "featured": true,
+    "summary": "It's built with DASH framework of Python and MySQl as database.It can show the global market data of crypto currencies in graphical format. It can also show the historical data of crypto currencies in graphical format.",
+    "thumbnail": "images/global_1.JPG",
+    "image": "images/graphs.JPG",
+    "technologies": ["Python", "Pandas", "MySql", "SQLAlchemy", "Plotly", "Dash"],
+    "github": "https://github.com/AbdullahAdnan05/global_market_crypto",
+    "demo": "",
+    "watch_demo": "https://youtu.be/WwKgamHlFqQ",
+    "description": [
+      "It is not just a simple wesite which data and calculate metric of crypto currencies.It have a schedular which fetch the data of crypto currencies from coingecko api and store it in database after some time. It can show the global market data of crypto currencies in graphical format. It can also show the historical data of crypto currencies in graphical format.",
+      "It check the voility of crypto coin so that user can see the risk of investing in that coin."
+    ],
+    "problem": "User get overwhelmed by the number of coins that are available in the marklet it help you to see data of crypto currencies which you want you can change the list it will fetch data according to that .Schedular insert the data in database after fetching the data from coingecko api so that user can see the historical data of crypto currencies in graphical format. ",
+    "features": [
+    ],
+  
+    "screenshots": ["images/databse.JPG", "images/schedular.JPG" , "images/email.JPG"]
+  },
+  {
+    "slug": "YT-downloader",
+    "title": "Youtube Video Downloader",
+    "featured": false,
+    "summary": "Open the youtube video link and click on download button in the extension it will download the video in your device. It is built with fastapi and python.",
+    "thumbnail": "images/downloader_1.JPG",
+    "image": "images/downloader_2.JPG",
+    "technologies": ["Python", "fastapi", "JS"],
+    "github": "https://github.com/AbdullahAdnan05/youtube_video_downloader",
+    "demo": "",
+    "watch_demo": "https://youtu.be/5GHG6aVJ9EM",
+    "description": [
+      "It allows users to download YouTube videos directly from their browser extension.Place the extension folder in the chrome extension and run the python fastapi server and open the youtube video link and click on download button in the extension it will download the video in your device.",
+      "Users can open a YouTube video link and click on the download button in the extension to save the video to their device.The video is downloaded in the downloads folder in folder name YTDownloader."
+    ],
+    "problem": "Users often struggle to find the right video to download or face issues with the download process. This extension simplifies the process by providing a direct download option within the browser, eliminating the need for third-party websites or software.",
+    "features": [
+    ],
+  
+    "screenshots": ["images/extension.JPG", "images/folder.JPG"]
+  },
+  {
+    "slug": "Investment-Management",
+    "title": "Investment Management System",
+    "featured": false,
+    "summary": "It is made while i  was learning the dash framework from the book of DASH. It can show the data of investment management in graphical format. It can also show the historical data of investment management in graphical format.",
+    "thumbnail": "images/dashboard.JPG",
+    "image": "images/learn_ta.JPG",
+    "technologies": ["Python", "Pandas", "Plotly", "Dash"],
+    "github": "https://github.com/AbdullahAdnan05/Dashboards_in_python/tree/main/wealth_dashboard",
+    "demo": "",
+    "watch_demo": "https://youtu.be/hUY4WqsFDuo",
+    "description": [
+      "It show that how the wealth will increase or decrease in future based on the data of wealth management. You can see or select the amount of wealth is in form of stock ,bonds or cash. It also include the financial crisis periods in it "     
+    ],
+    "problem": "It help the user to select the amount of wealth also the asset allocation of wealth in form of stock ,bonds or cash. It also include the financial crisis periods in it so that user can see the effect of financial crisis on wealth management.",
+    "features": [
+    ],
+  
+    "screenshots": ["images/play_tab.JPG", "images/result_tab.JPG"]
+  },
+  {
+    "slug": "QR-project",
+    "title": "QR and Barcode Scanner",
+    "featured": false,
+    "summary": "A QR and Barcode scanner built with Flutter and asp.net core. It can scan QR and Barcodes and store the scanned data in a database.",
+    "thumbnail": "images/project_QR1.JPG",
+    "image": "images/project_QR1.JPG",
+    "technologies": ["Flutter", "asp.net core", "SQL Server"],
+    "github": "",
+    "demo": "",
+    "watch_demo": "https://youtube.com/shorts/uGzaHlSw2yw?feature=share",
+    "description": [
+      "It is small part of complete software which is used to scan QR and Barcodes and store the scanned data in a database. It is built with Flutter and asp.net core. It can scan QR and Barcodes and store the scanned data in a database.",
+      "I build the app part of it with APIs provided by the team.The complete project include the desktop application which is POS software for retail stores. The desktop application is built with asp.net core and it can generate QR and Barcodes for products and store them in a database. The mobile application is built with Flutter and it can scan QR and Barcodes and store the scanned data in a database."
+    ],
+    "problem": "Our client whated a app that can scan QR and Barcodes and store the scanned data in a database. The app should only read the QR and Barcode that are generated by the desktop application. The app should not read any other QR and Barcode.",
+    "features": [
+      "Fast and accurate scanning for both QR codes and retail barcodes",
+      "Strict validation that only accepts codes generated by the companion POS desktop software",
+      "Automatic rejection of unauthorized or external QR codes and barcodes",
+      "Real-time API integration with ASP.NET Core to store scanned data in SQL Server",
+      "Seamless synchronization between the Flutter mobile app and the retail desktop POS system"
+    ],
+    "screenshots": ["images/pr1_sc1.JPG", "images/pr1_sc2.jpeg"]
+  },
+  {
+    "slug": "Sales-ERP",
+    "title": "Sales and Recovery Management System",
+    "featured": true,
+    "summary": "It's built with Flutter and asp.net core. It can enter the recovery payments or amount given to customer if some item is returned it can also enter order for customer.",
+    "thumbnail": "images/sales_1.JPG",
+    "image": "images/sales_2.JPG",
+    "technologies": ["Flutter", "asp.net core", "SQL Server"],
+    "github": "",
+    "demo": "",
+    "watch_demo": "https://youtube.com/shorts/BE_ElNynwJ4",
+    "description": [
+      "It is an application mader for sales man to place order or add claim for customer. It include the recouery management system which can enter the amount debit or credit for customer.",
+      "It send the data in local database of mobile as there is no internet connection in the area. It can also send the data to server when internet is available. It is built with Flutter and asp.net core. It can enter the recovery payments or amount given to customer it also include the search tab for searching products for placing order."
+    ],
+    "problem": "Our client wanted a mobile application that can be used by sales man to place order for customer and also enter the recovery payments or amount given to customer if some item is returned. The app should work in offline mode as there is no internet connection in the area. The app should also send the data to server when internet is available.",
+    "features": [
+      "IT work when even the internet is not available and it can send the data to server when internet is available",
+      "Keep track of customer orders and recovery payments so that user can see the history of orders and payments he made for customer",
+      "Sync All orders at one time to server when internet is available or user can also send the data to server one by one",
+      "Real-time API integration with ASP.NET Core to send data in SQL Server of company"
+    ],
+    "screenshots": ["images/sales_3.JPG", "images/sales_5.JPG", "images/sales_4.JPG"]
+  },
+  {
+    "slug": "Ecommerce-Website",
+    "title": "Ecommerce Website",
+    "featured": true,
+    "summary": "It's built with blazor web framework of C# and Microsoft SQL Server as database. It perform All the basic functionality of ecommerce website like add to cart, checkout, payment and order history.",
+    "thumbnail": "images/ecom_1.JPG",
+    "image": "images/ecom_2.JPG",
+    "technologies": ["Blazor", "Bootstrap", "SQL Server"],
+    "github": "https://github.com/AbdullahAdnan05/blazor_framework_website",
+    "demo": "",
+    "watch_demo": "https://youtu.be/60OrRxalYCs",
+    "description": [
+      "It's website was build with tutorial of blazor web framework of c# which i followed to learn the blazor web framework. It perform All the functionality of ecommerce website like add to cart, checkout, payment and order history.",
+      "It have both admin and user panel. Admin can add products, manage orders and users. User can browse products, add to cart, checkout and view order history."
+    ],
+    "problem": "User wanted a website that can perform all the functionality of ecommerce website like add to cart, checkout, payment and order history. The website should be built with blazor web framework of c# and Microsoft SQL Server as database.It is a learning project for me to learn the blazor web framework.This is 2 tier architecture project where front end is built with blazor web framework and backend is built with Microsoft SQL Server as database.You can also add api in backend to perform the functionality of ecommerce website.",
+    "features": [
+    ],
+  
+    "screenshots": ["images/ecom_3.JPG", "images/ecom_4.JPG"]
+  }
+]

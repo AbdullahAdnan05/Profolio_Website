@@ -1,0 +1,21 @@
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <a href="{% url 'home' %}" class="logo"><span class="logo-mark">{{ profile.initials }}</span><span class="logo-text">{{ profile.name }}</span></a>
+      <p class="muted">{{ profile.tagline }}</p>
+      {% include "components/social_links.html" %}
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>{% for label, name in nav_items %}<li><a href="{% url name %}">{{ label }}</a></li>{% endfor %}</ul>
+    </div>
+    <div>
+      <h4>Get in touch</h4>
+      {% if profile.email %}<p><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></p>{% endif %}
+      {% if profile.location %}<p class="muted">{{ profile.location }}</p>{% endif %}
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>&copy; {% now "Y" %} {{ profile.name }}. All rights reserved.</p>
+  </div>
+</footer>

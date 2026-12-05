@@ -1,0 +1,7 @@
+{
+  "title": "Deep Learning",
+  "icon": "🧠",
+  "color": "#10b981",
+  "order": 3,
+  "description": "Neural networks from the ground up: perceptrons, backpropagation, CNNs and beyond."
+}

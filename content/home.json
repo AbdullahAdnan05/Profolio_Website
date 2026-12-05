@@ -1,0 +1,15 @@
+{
+  "hero_greeting": "Hello, I'm",
+  "intro": "7th-Semester CS Student & Software Engineer building real-world products with Python, AI/Computer Vision, Django, and Flutter. Passionate about turning mathematical concepts and low-level logic into practical software solutions.",
+  "categories": {
+    "projects": "Things I've designed and built, with source code and live demos.",
+    "research": "Papers, experiments and research I've contributed to.",
+    "learning": "Notes, tutorials and articles organised by subject and chapter."
+  },
+  "updates": [
+    {"type": "Project", "status": "In progress", "title": "Smart Attendance System", "text": "I am going to build a system that not only takes attendance but also makes logs by using cameras", "link": "/projects/"},
+    {"type": "Research", "status": "Ongoing", "title": "Abnormal detection in x-ray images", "text": "I am currently working on detecting abnormalities in x-ray images(collected data by other research member) using deep learning techniques.", "link": "/research/"},
+    {"type": "Learning", "status": "", "title": "Newton Interpolation", "text": "Topic of numerical analysis in which we try to approximate functions.", "link": "/learning/"},
+    {"type": "Experience", "status": "Freelancer", "title": "Software Engineer", "text": "Providing software development services for various clients.", "link": "/about/"}
+  ]
+}

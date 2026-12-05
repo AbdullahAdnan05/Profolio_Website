@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ project.title }} — Projects{% endblock %}
+{% block description %}{{ project.summary }}{% endblock %}
+{% block content %}
+<section class="detail-hero">
+  <div class="container narrow">
+    <a href="{% url 'projects' %}" class="back-link">{% include "components/icon.html" with name="back" %} All projects</a>
+    <h1>{{ project.title }}</h1>
+    <p class="lead">{{ project.summary }}</p>
+    <div class="tags">{% for t in project.technologies %}<span class="tag">{{ t }}</span>{% endfor %}</div>
+    <div class="card-actions">
+      {% if project.github %}<a href="{{ project.github }}" target="_blank" rel="noopener" class="btn btn-primary">{% include "components/icon.html" with name="github" %} GitHub Repository</a>{% endif %}
+      {% if project.demo %}<a href="{{ project.demo }}" target="_blank" rel="noopener" class="btn btn-outline">{% include "components/icon.html" with name="external" %} Live Demo</a>{% endif %}
+      {% if project.watch_demo %}<a href="{{ project.watch_demo }}" target="_blank" rel="noopener" class="btn btn-outline">{% include "components/icon.html" with name="external" %} Watch Demo</a>{% endif %}
+    </div>
+  </div>
+</section>
+<div class="container narrow">
+  <img class="feature-img" src="{% static project.image|default:project.thumbnail|default:'images/project-placeholder.svg' %}" alt="{{ project.title }}">
+  <div class="prose detail-body">
+    {% if project.description %}<h2>Overview</h2>{% for p in project.description %}<p>{{ p }}</p>{% endfor %}{% endif %}
+    {% if project.problem %}<h2>Problem Statement</h2><p>{{ project.problem }}</p>{% endif %}
+    {% if project.features %}<h2>Features</h2><ul>{% for f in project.features %}<li>{{ f }}</li>{% endfor %}</ul>{% endif %}
+    {% if project.technologies %}<h2>Technologies Used</h2><div class="tags">{% for t in project.technologies %}<span class="tag">{{ t }}</span>{% endfor %}</div>{% endif %}
+    {% if project.screenshots %}
+    <h2>Screenshots</h2>
+    <div class="gallery">{% for s in project.screenshots %}<a href="{% static s %}" target="_blank" rel="noopener"><img src="{% static s %}" alt="{{ project.title }} screenshot {{ forloop.counter }}" loading="lazy"></a>{% endfor %}</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

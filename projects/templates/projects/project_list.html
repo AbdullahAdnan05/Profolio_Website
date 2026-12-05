@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Projects — {{ profile.name }}{% endblock %}
+{% block content %}
+{% include "components/page_header.html" with eyebrow="Portfolio" heading="Projects" subheading="A collection of things I've designed, built and shipped." %}
+<section class="section">
+  <div class="container">
+    {% if projects %}
+    <div class="grid grid-3">
+      {% for project in projects %}{% include "components/project_card.html" %}{% endfor %}
+    </div>
+    {% else %}
+      {% include "components/empty_state.html" with title="No projects yet" text="Add entries to content/projects.json to show them here." %}
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

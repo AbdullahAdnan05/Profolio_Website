@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Learning Stuff — {{ profile.name }}{% endblock %}
+{% block content %}
+{% include "components/page_header.html" with eyebrow="Knowledge base" heading="Learning Stuff" subheading="Notes, tutorials and articles I write while learning, organised by subject and chapter." %}
+<section class="section">
+  <div class="container">
+    {% if subjects %}
+    <div class="grid grid-3">
+      {% for subject in subjects %}{% include "components/subject_card.html" %}{% endfor %}
+    </div>
+    {% else %}
+      {% include "components/empty_state.html" with title="No subjects yet" text="Create a folder in content/learning_stuff/ with a subject.json file." %}
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

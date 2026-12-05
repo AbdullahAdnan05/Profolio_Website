@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block body_class %}home-page{% endblock %}
+{% load static %}
+{% block content %}
+
+<section class="hero">
+  
+  <div class="container hero-grid">
+    <div class="hero-text reveal">
+      <span class="eyebrow">{{ home.hero_greeting|default:"Hello, I'm" }}</span>
+      <h1>{{ profile.name }}</h1>
+      <p class="hero-title">{{ profile.title }}</p>
+      <p class="hero-intro">{{ home.intro }}</p>
+      <div class="hero-cta">
+        <a href="{% url 'projects' %}" class="btn btn-primary">Explore Projects {% include "components/icon.html" with name="arrow" %}</a>
+        <a href="{% url 'about' %}" class="btn btn-outline">Learn More</a>
+      </div>
+      {% include "components/social_links.html" %}
+    </div>
+    <div class="hero-media reveal">
+      <div class="hero-img-wrap">
+        <img src="{% static profile.photo|default:'images/profile-placeholder.svg' %}" alt="Portrait of {{ profile.name }}">
+      </div>
+    </div>
+  </div>
+  
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">What you'll find here</span>
+      <h2>Explore my work</h2>
+    </div>
+    <div class="grid grid-3">
+      <a href="{% url 'projects' %}" class="card category-card reveal">
+        <h3>Projects</h3>
+        <p>{{ home.categories.projects|default:"Things I've designed and built, with source code and demos." }}</p>
+        <span class="link-arrow">{{ counts.projects }} project{{ counts.projects|pluralize }} {% include "components/icon.html" with name="arrow" %}</span>
+      </a>
+      <a href="{% url 'research' %}" class="card category-card reveal">
+        <h3>Research Work</h3>
+        <p>{{ home.categories.research|default:"Papers, experiments and research I've contributed to." }}</p>
+        <span class="link-arrow">{{ counts.research }} item{{ counts.research|pluralize }} {% include "components/icon.html" with name="arrow" %}</span>
+      </a>
+      <a href="{% url 'learning' %}" class="card category-card reveal">
+        <h3>Learning Stuff</h3>
+        <p>{{ home.categories.learning|default:"Notes, tutorials and articles organised by subject." }}</p>
+        <span class="link-arrow">{{ counts.subjects }} subject{{ counts.subjects|pluralize }} {% include "components/icon.html" with name="arrow" %}</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+{% if home.updates %}
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Now</span>
+      <h2>Current work &amp; updates</h2>
+    </div>
+    <div class="grid grid-2">
+      {% for u in home.updates %}
+      <div class="card update-card reveal">
+        <div class="update-top"><span class="tag">{{ u.type }}</span>{% if u.status %}<span class="status">{{ u.status }}</span>{% endif %}</div>
+        <h3>{{ u.title }}</h3>
+        <p>{{ u.text }}</p>
+        {% if u.link %}<a class="link-arrow" href="{{ u.link }}">Read more {% include "components/icon.html" with name="arrow" %}</a>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if featured_projects %}
+<section class="section">
+  <div class="container">
+    <div class="section-head row">
+      <div><span class="eyebrow">Featured</span><h2>Projects</h2></div>
+      <a href="{% url 'projects' %}" class="link-arrow">View all {% include "components/icon.html" with name="arrow" %}</a>
+    </div>
+    <div class="grid grid-3">
+      {% for project in featured_projects %}{% include "components/project_card.html" %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if research_items %}
+<section class="section">
+  <div class="container">
+    <div class="section-head row">
+      <div><span class="eyebrow">Recent</span><h2>Research Work</h2></div>
+      <a href="{% url 'research' %}" class="link-arrow">View all {% include "components/icon.html" with name="arrow" %}</a>
+    </div>
+    <div class="grid grid-2">
+      {% for item in research_items %}{% include "components/research_card.html" %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if latest_articles %}
+<section class="section">
+  <div class="container">
+    <div class="section-head row">
+      <div><span class="eyebrow">Fresh from the notebook</span><h2>Latest articles</h2></div>
+      <a href="{% url 'learning' %}" class="link-arrow">Learning Stuff {% include "components/icon.html" with name="arrow" %}</a>
+    </div>
+    <div class="grid grid-3">
+      {% for article in latest_articles %}{% include "components/article_card.html" %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% endblock %}

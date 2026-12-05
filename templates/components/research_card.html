@@ -1,0 +1,16 @@
+{% load static %}
+<article class="card research-card">
+  <a href="{% url 'research_detail' item.slug %}" class="card-media" tabindex="-1" aria-hidden="true">
+    <img src="{% static item.thumbnail|default:'images/research-placeholder.svg' %}" alt="" loading="lazy">
+  </a>
+  <div class="card-body">
+    <div class="tags">{% if item.category %}<span class="tag">{{ item.category }}</span>{% endif %}{% if item.year %}<span class="tag tag-soft">{{ item.year }}</span>{% endif %}</div>
+    <h3><a href="{% url 'research_detail' item.slug %}">{{ item.title }}</a></h3>
+    {% if item.publication %}<p class="meta">{{ item.publication }}</p>{% endif %}
+    <p>{{ item.abstract|truncatewords:40 }}</p>
+    <div class="card-actions">
+      <a href="{% url 'research_detail' item.slug %}" class="btn btn-sm btn-primary">View Details</a>
+      {% for l in item.links|slice:":2" %}<a href="{{ l.url }}" target="_blank" rel="noopener" class="btn btn-sm btn-ghost">{{ l.label }}</a>{% endfor %}
+    </div>
+  </div>
+</article>

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title }} — {{ subject.title }}{% endblock %}
+{% block description %}{{ article.description|default:article.title }}{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+{% endblock %}
+{% block content %}
+<section class="detail-hero">
+  <div class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{% url 'learning' %}">Learning Stuff</a> / <a href="{% url 'learning_subject' subject.slug %}">{{ subject.title }}</a>
+    </nav>
+    <h1>{{ article.title }}</h1>
+    {% if article.description %}<p class="lead">{{ article.description }}</p>{% endif %}
+    <p class="meta">{% if article.author %}{{ article.author }} · {% endif %}{% if article.date %}{{ article.date }} · {% endif %}{{ article.reading_time }} min read</p>
+    <div class="tags">{% for t in article.tags %}<span class="tag">{{ t }}</span>{% endfor %}</div>
+  </div>
+</section>
+
+<div class="container article-layout">
+  <article class="prose article-body" id="article-body">{{ article.html|safe }}</article>
+  <aside class="article-aside">
+    {% if article.toc %}
+    <div class="card toc">
+      <h4>On this page</h4>
+      <ul>{% for h in article.toc %}<li><a href="#{{ h.id }}">{{ h.name }}</a>{% if h.children %}<ul>{% for c in h.children %}<li><a href="#{{ c.id }}">{{ c.name }}</a></li>{% endfor %}</ul>{% endif %}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+    <div class="card toc">
+      <h4>{{ subject.title }}</h4>
+      <ul>{% for a in subject.articles %}<li><a href="{% url 'learning_article' subject.slug a.slug %}"{% if a.slug == article.slug %} class="current" aria-current="page"{% endif %}>{{ a.title }}</a></li>{% endfor %}</ul>
+    </div>
+  </aside>
+</div>
+
+<div class="container narrow">
+  <nav class="pager" aria-label="Article navigation">
+    {% if prev %}<a class="card pager-link" href="{% url 'learning_article' subject.slug prev.slug %}"><span class="muted">← Previous</span><strong>{{ prev.title }}</strong></a>{% else %}<span></span>{% endif %}
+    {% if next %}<a class="card pager-link next" href="{% url 'learning_article' subject.slug next.slug %}"><span class="muted">Next →</span><strong>{{ next.title }}</strong></a>{% endif %}
+  </nav>
+</div>
+
+{% if related %}
+<section class="section">
+  <div class="container">
+    <div class="section-head"><h2>Related articles</h2></div>
+    <div class="grid grid-3">{% for article in related %}{% include "components/article_card.html" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/highlight.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script>
+<script>
+  window.addEventListener("load", function () {
+    var body = document.getElementById("article-body");
+    if (window.hljs) body.querySelectorAll("pre code").forEach(function (el) { hljs.highlightElement(el); });
+    if (window.renderMathInElement) renderMathInElement(body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+      throwOnError: false
+    });
+  });
+</script>
+{% endblock %}

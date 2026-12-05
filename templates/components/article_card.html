@@ -1,0 +1,9 @@
+<a href="{% url 'learning_article' article.subject_slug article.slug %}" class="card article-card">
+  {% if number %}<span class="article-num">{{ number|stringformat:"02d" }}</span>{% endif %}
+  <div>
+    <div class="tags">{% for t in article.tags|slice:":3" %}<span class="tag">{{ t }}</span>{% endfor %}</div>
+    <h3>{{ article.title }}</h3>
+    {% if article.description %}<p>{{ article.description }}</p>{% endif %}
+    <p class="meta">{% if article.date %}{{ article.date }} · {% endif %}{{ article.reading_time }} min read</p>
+  </div>
+</a>
