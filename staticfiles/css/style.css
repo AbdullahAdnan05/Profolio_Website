@@ -336,11 +336,12 @@ html[data-theme="dark"] body.about-page::before {
 }
 
 .feature-img {
-  width: 100%;
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 580px;
   height: auto;
-  max-height: 540px;
-  object-fit: contain;
-  margin-bottom: 32px;
+  margin: 0 auto 32px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--bg-alt);
@@ -348,7 +349,7 @@ html[data-theme="dark"] body.about-page::before {
 
 .gallery img {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16/10;
   object-fit: contain;
   background: var(--bg-alt);
   border: 1px solid var(--border);
