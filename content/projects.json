@@ -4,8 +4,8 @@
     "title": "Global Market Crypto",
     "featured": true,
     "summary": "It's built with DASH framework of Python and MySQl as database.It can show the global market data of crypto currencies in graphical format. It can also show the historical data of crypto currencies in graphical format.",
-    "thumbnail": "images/global_1.JPG",
-    "image": "images/graphs.JPG",
+    "thumbnail": "images/global_1.jpg",
+    "image": "images/graphs.jpg",
     "technologies": ["Python", "Pandas", "MySql", "SQLAlchemy", "Plotly", "Dash"],
     "github": "https://github.com/AbdullahAdnan05/global_market_crypto",
     "demo": "",
@@ -18,15 +18,15 @@
     "features": [
     ],
   
-    "screenshots": ["images/databse.JPG", "images/schedular.JPG" , "images/email.JPG"]
+    "screenshots": ["images/databse.jpg", "images/schedular.jpg" , "images/email.jpg"]
   },
   {
     "slug": "YT-downloader",
     "title": "Youtube Video Downloader",
     "featured": false,
     "summary": "Open the youtube video link and click on download button in the extension it will download the video in your device. It is built with fastapi and python.",
-    "thumbnail": "images/downloader_1.JPG",
-    "image": "images/downloader_2.JPG",
+    "thumbnail": "images/downloader_1.jpg",
+    "image": "images/downloader_2.jpg",
     "technologies": ["Python", "fastapi", "JS"],
     "github": "https://github.com/AbdullahAdnan05/youtube_video_downloader",
     "demo": "",
@@ -39,15 +39,15 @@
     "features": [
     ],
   
-    "screenshots": ["images/extension.JPG", "images/folder.JPG"]
+    "screenshots": ["images/extension.jpg", "images/folder.jpg"]
   },
   {
     "slug": "Investment-Management",
     "title": "Investment Management System",
     "featured": false,
     "summary": "It is made while i  was learning the dash framework from the book of DASH. It can show the data of investment management in graphical format. It can also show the historical data of investment management in graphical format.",
-    "thumbnail": "images/dashboard.JPG",
-    "image": "images/learn_ta.JPG",
+    "thumbnail": "images/dashboard.jpg",
+    "image": "images/learn_ta.jpg",
     "technologies": ["Python", "Pandas", "Plotly", "Dash"],
     "github": "https://github.com/AbdullahAdnan05/Dashboards_in_python/tree/main/wealth_dashboard",
     "demo": "",
@@ -59,15 +59,15 @@
     "features": [
     ],
   
-    "screenshots": ["images/play_tab.JPG", "images/result_tab.JPG"]
+    "screenshots": ["images/play_tab.jpg", "images/result_tab.jpg"]
   },
   {
     "slug": "QR-project",
     "title": "QR and Barcode Scanner",
     "featured": false,
     "summary": "A QR and Barcode scanner built with Flutter and asp.net core. It can scan QR and Barcodes and store the scanned data in a database.",
-    "thumbnail": "images/project_QR1.JPG",
-    "image": "images/project_QR1.JPG",
+    "thumbnail": "images/project_QR1.jpg",
+    "image": "images/project_QR1.jpg",
     "technologies": ["Flutter", "asp.net core", "SQL Server"],
     "github": "",
     "demo": "",
@@ -84,7 +84,7 @@
       "Real-time API integration with ASP.NET Core to store scanned data in SQL Server",
       "Seamless synchronization between the Flutter mobile app and the retail desktop POS system"
     ],
-    "screenshots": ["images/pr1_sc1.JPG", "images/pr1_sc2.jpeg"]
+    "screenshots": ["images/pr1_sc1.jpg", "images/pr1_sc2.jpeg"]
   },
   {
     "slug": "Sales-ERP",
@@ -108,15 +108,15 @@
       "Sync All orders at one time to server when internet is available or user can also send the data to server one by one",
       "Real-time API integration with ASP.NET Core to send data in SQL Server of company"
     ],
-    "screenshots": ["images/sales_3.JPG", "images/sales_5.JPG", "images/sales_4.JPG"]
+    "screenshots": ["images/sales_3.jpg", "images/sales_5.jpg", "images/sales_4.jpg"]
   },
   {
     "slug": "Ecommerce-Website",
     "title": "Ecommerce Website",
     "featured": true,
     "summary": "It's built with blazor web framework of C# and Microsoft SQL Server as database. It perform All the basic functionality of ecommerce website like add to cart, checkout, payment and order history.",
-    "thumbnail": "images/ecom_1.JPG",
-    "image": "images/ecom_2.JPG",
+    "thumbnail": "images/ecom_1.jpg",
+    "image": "images/ecom_2.jpg",
     "technologies": ["Blazor", "Bootstrap", "SQL Server"],
     "github": "https://github.com/AbdullahAdnan05/blazor_framework_website",
     "demo": "",
@@ -129,6 +129,6 @@
     "features": [
     ],
   
-    "screenshots": ["images/ecom_3.JPG", "images/ecom_4.JPG"]
+    "screenshots": ["images/ecom_3.jpg", "images/ecom_4.jpg"]
   }
 ]
